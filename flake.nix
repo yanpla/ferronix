@@ -12,17 +12,16 @@
       nixpkgs,
       flake-utils,
     }:
-    flake-utils.lib.eachDefaultSystem
-      (
-        system:
-        let
-          pkgs = import nixpkgs { inherit system; };
-        in
-        {
-          packages.default = pkgs.ferron;
-        }
-      )
+    flake-utils.lib.eachDefaultSystem (
+      system:
+      let
+        pkgs = import nixpkgs { inherit system; };
+      in
       {
-        nixosModules.ferron = import ./ferron-module.nix;
-      };
+        packages.default = pkgs.ferron;
+      }
+    )
+    // {
+      nixosModules.ferron = import ./ferron-module.nix;
+    };
 }
